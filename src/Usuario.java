@@ -1,13 +1,17 @@
-import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
 
 public class Usuario {
-    private int id;
-    private String nome;
-    private String email;
-    private String senha;
-    public ArrayList<String> historico = new ArrayList<>();
+    private final int id;
+    private final String nome;
+    private final String email;
+    private final String senha;
+//    public ArrayList<String> historico = new ArrayList<>();
 
+//    o set serve pra atribuir um elemento a uma lista apenas uma vez,
+//    ele não permite duplicatas, no cenario de uma biblioteca é interessante
 
+    public Set<String> historico = new HashSet<>();
 
     public <historico> Usuario(int id, String nome, String email, String senha, String historico) {
         this.id = id;

@@ -1,4 +1,3 @@
-import java.util.ArrayList;
 import java.util.Scanner;
 
 
@@ -34,14 +33,13 @@ public class Main {
 
                 if (choice.equals("nao") || choice.equals("não")) {
                     System.out.println("Saindo do sistema...");
-                    System.out.println("-------------");
                     break;
                 } else if (choice.equals("sim")) {
 
                     System.out.println("Informe seu email");
                     String email = scanner.nextLine().trim().toLowerCase();
 
-                    System.out.println("Informe seu password");
+                    System.out.println("Informe sua senha");
                     String password = scanner.nextLine().trim().toLowerCase();
 
                     System.out.println("Informe seu nome");
@@ -54,16 +52,24 @@ public class Main {
                     for (; ;) {
 
                         System.out.println("-------------");
-                        System.out.println("Escolha o que fazer agora \n" +
-                                "1. Acessar histórico \n" +
-                                "2. Empréstimo de livro \n" +
-                                "3. Sair");
+
+//                      com 3 aspas simples eu posso fazer a formatação do meu texto da forma que eu quiser
+                        System.out.println("""
+                                Escolha o que fazer agora %s
+                                1. Acessar histórico
+                                2. Empréstimo
+                                3. Sair
+                                """.formatted(user.getNome()));
+
+//                        System.out.println("Escolha o que fazer agora \n" +
+//                                "1. Acessar histórico \n" +
+//                                "2. Empréstimo de livro \n" +
+//                                "3. Sair");
 
                         int choice2 = scanner.nextInt();
 
                         switch (choice2) {
                             case 1:
-
                                 System.out.println(user.historico);
                                 break;
 
